@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Counter-Plan: Beating Argentina | 2026 WC Data Audit</title>
+<style>
+:root { --bg:#0b0f1a; --panel:#111827; --line:#1c2436; --txt:#e8edf5; --mut:#8b98ad; --acc:#22d3aa; }
+* { box-sizing:border-box; margin:0; }
+body { background:var(--bg); color:var(--txt); font:15px/1.55 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width:1240px; margin:0 auto; padding:40px 28px 60px; }
+header h1 { font-size:clamp(26px,4vw,44px); letter-spacing:-0.02em; line-height:1.05; }
+header h1 b { color:var(--acc); }
+.prov { color:var(--mut); font-size:13px; margin-top:10px; max-width:70ch; }
+.badge { display:inline-block; border:1px solid var(--acc); color:var(--acc); border-radius:4px;
+  padding:2px 8px; font-size:11px; font-weight:600; letter-spacing:0.08em; margin-bottom:14px; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1px;
+  background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:34px 0; }
+.kpi { background:var(--panel); padding:18px 20px; }
+.kpi b { font-size:30px; font-family:Consolas,monospace; color:var(--acc); display:block; }
+.kpi span { color:var(--mut); font-size:12.5px; }
+h2 { font-size:20px; margin:44px 0 6px; letter-spacing:-0.01em; }
+.sub { color:var(--mut); font-size:13.5px; margin-bottom:18px; max-width:80ch; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:18px; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; }
+.card h3 { font-size:14.5px; margin-bottom:2px; }
+.card .note { color:var(--mut); font-size:12.5px; margin-bottom:12px; }
+svg { width:100%; height:auto; display:block; }
+.tick { font:10px Consolas,monospace; fill:#5a6a85; }
+.goal-lbl { font:600 10px "Segoe UI",sans-serif; }
+.mc-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; gap:8px; }
+.mc-score { font-size:19px; font-weight:700; }
+.mc-meta { color:var(--mut); font-size:11.5px; }
+.mc-xg { font:600 13px Consolas,monospace; color:var(--mut); white-space:nowrap; }
+.mc-stats { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line);
+  margin-top:12px; padding-top:12px; text-align:center; }
+.mc-stats b { font-family:Consolas,monospace; font-size:17px; display:block; }
+.mc-stats span { color:var(--mut); font-size:11px; }
+.pitch-lbl { font:600 9px Consolas,monospace; letter-spacing:0.08em; }
+.pnode { font:700 11px "Segoe UI",sans-serif; fill:#e8edf5; }
+.prole { font:9.5px Consolas,monospace; fill:#8b98ad; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th { text-align:left; color:var(--mut); font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+  padding:8px 10px; border-bottom:1px solid var(--line); }
+td { padding:9px 10px; border-bottom:1px solid var(--line); }
+tr:last-child td { border-bottom:none; }
+.rk { color:var(--mut); font-family:Consolas,monospace; }
+.nm { font-weight:600; }
+.num { font-family:Consolas,monospace; }
+.gp { position:relative; color:var(--acc); font-weight:700; }
+.bar { position:absolute; left:0; bottom:6px; height:2px; background:var(--acc); opacity:0.5; }
+.flag { font:600 10.5px Consolas,monospace; padding:2px 6px; border-radius:3px; }
+.f-alg { background:#0c3; background:rgba(52,211,153,.15); color:#34d399; }
+.f-egy { background:rgba(251,191,36,.15); color:#fbbf24; }
+.f-jor { background:rgba(248,113,113,.15); color:#f87171; }
+.arch { color:var(--mut); }
+.tac { display:grid; gap:12px; }
+.tac .card b { color:var(--acc); }
+.assume td:first-child { white-space:nowrap; font-weight:600; }
+.tag-v { color:#34d399; font-weight:700; } .tag-e { color:#fbbf24; font-weight:700; }
+footer { margin-top:48px; color:var(--mut); font-size:12px; border-top:1px solid var(--line); padding-top:16px; }
+.legend { display:flex; gap:16px; font-size:12px; color:var(--mut); margin-top:8px; flex-wrap:wrap; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+</style></head><body><div class="wrap">
+
+<header>
+  <span class="badge">DATA AUDIT · 2026 FIFA WORLD CUP</span>
+  <h1>The Counter-Plan: <b>Beating Argentina</b><br>with Algeria, Egypt and Jordan combined</h1>
+  <p class="prov">Every score, lineup, formation and event timestamp verified from the ESPN match API
+  (games 760433, 760483, 760509) and FIFA Match Centre. Shot xG reconstructed from event descriptions.
+  Player ratings estimated with league-difficulty normalization. Estimates are labeled.</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>9</b><span>goals Argentina scored across the 3 wins</span></div>
+  <div class="kpi"><b>5 of 9</b><span>conceded in the 75th minute or later</span></div>
+  <div class="kpi"><b>6 of 9</b><span>from set pieces, penalties or crosses</span></div>
+  <div class="kpi"><b>6.89 : 1.68</b><span>combined xG for : against Argentina</span></div>
+  <div class="kpi"><b>22.4%</b><span>modeled P(win) for the composite XI (est.)</span></div>
+</div>
+
+<h2>The three defeats, minute by minute</h2>
+<p class="sub">Cumulative xG race per match. Dots are goals. The shaded band marks the 75'+ collapse zone.
+Note Egypt: level on merit until the final 11 minutes, then three goals conceded.</p>
+<div class="grid3"><article class="card">
+  <div class="mc-head">
+    <div><span class="mc-score">ARG 3 <b style="color:#34d399">0 ALGERIA</b></span>
+    <div class="mc-meta">Group J · Jun 16 · Arrowhead Stadium, Kansas City</div></div>
+    <div class="mc-xg"><span style="color:#7cb8e8">1.25</span> xG <span style="color:#34d399">0.43</span></div>
+  </div>
+  <svg viewBox="0 0 380 180" role="img"><line x1="34" y1="156.0" x2="372" y2="156.0" stroke="#1c2436" stroke-width="1"/><text x="28" y="159.0" text-anchor="end" class="tick">0.0</text><line x1="34" y1="105.2" x2="372" y2="105.2" stroke="#1c2436" stroke-width="1"/><text x="28" y="108.2" text-anchor="end" class="tick">0.5</text><line x1="34" y1="54.4" x2="372" y2="54.4" stroke="#1c2436" stroke-width="1"/><text x="28" y="57.4" text-anchor="end" class="tick">1.0</text><text x="34.0" y="172" text-anchor="middle" class="tick">0</text><text x="86.8" y="172" text-anchor="middle" class="tick">15</text><text x="139.6" y="172" text-anchor="middle" class="tick">30</text><text x="192.4" y="172" text-anchor="middle" class="tick">45</text><text x="245.2" y="172" text-anchor="middle" class="tick">60</text><text x="298.1" y="172" text-anchor="middle" class="tick">75</text><text x="350.9" y="172" text-anchor="middle" class="tick">90</text><rect x="298.1" y="10" width="73.9" height="146" fill="#f87171" opacity="0.07"/><path d="M 34.0 156.0 L 93.9 156.0 L 93.9 149.9 L 164.3 149.9 L 164.3 146.9 L 181.9 146.9 L 181.9 142.8 L 210.0 142.8 L 210.0 130.6 L 213.6 130.6 L 213.6 125.5 L 224.1 125.5 L 224.1 110.3 L 245.2 110.3 L 245.2 105.2 L 245.2 105.2 L 245.2 69.7 L 266.4 69.7 L 266.4 64.6 L 301.6 64.6 L 301.6 29.0 L 372.0 29.0 L 372.0 29.0" fill="none" stroke="#7cb8e8" stroke-width="2.2"/><circle cx="93.9" cy="149.9" r="4.5" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="100.9" y="143.9" text-anchor="start" class="goal-lbl" fill="#7cb8e8">Messi 17'</text><circle cx="245.2" cy="69.7" r="4.5" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="252.2" y="63.7" text-anchor="start" class="goal-lbl" fill="#7cb8e8">Messi 60'</text><circle cx="301.6" cy="29.0" r="4.5" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="308.6" y="23.0" text-anchor="start" class="goal-lbl" fill="#7cb8e8">Messi 76'</text><path d="M 34.0 156.0 L 178.4 156.0 L 178.4 143.8 L 188.9 143.8 L 188.9 139.7 L 192.4 139.7 L 192.4 135.7 L 206.5 135.7 L 206.5 125.5 L 234.7 125.5 L 234.7 121.5 L 276.9 121.5 L 276.9 116.4 L 336.8 116.4 L 336.8 112.3 L 372.0 112.3 L 372.0 112.3" fill="none" stroke="#34d399" stroke-width="2.2"/></svg>
+  <div class="mc-stats">
+    <div><b>52%</b><span>possession</span></div>
+    <div><b>7</b><span>shots</span></div>
+    <div><b>1</b><span>on target</span></div>
+    <div><b>609</b><span>passes</span></div>
+  </div>
+</article><article class="card">
+  <div class="mc-head">
+    <div><span class="mc-score">ARG 3 <b style="color:#f87171">1 JORDAN</b></span>
+    <div class="mc-meta">Group J · Jun 27 · AT&T Stadium, Dallas</div></div>
+    <div class="mc-xg"><span style="color:#7cb8e8">2.34</span> xG <span style="color:#f87171">0.55</span></div>
+  </div>
+  <svg viewBox="0 0 380 180" role="img"><line x1="34" y1="156.0" x2="372" y2="156.0" stroke="#1c2436" stroke-width="1"/><text x="28" y="159.0" text-anchor="end" class="tick">0.0</text><line x1="34" y1="128.9" x2="372" y2="128.9" stroke="#1c2436" stroke-width="1"/><text x="28" y="131.9" text-anchor="end" class="tick">0.5</text><line x1="34" y1="101.7" x2="372" y2="101.7" stroke="#1c2436" stroke-width="1"/><text x="28" y="104.7" text-anchor="end" class="tick">1.0</text><line x1="34" y1="74.6" x2="372" y2="74.6" stroke="#1c2436" stroke-width="1"/><text x="28" y="77.6" text-anchor="end" class="tick">1.5</text><line x1="34" y1="47.5" x2="372" y2="47.5" stroke="#1c2436" stroke-width="1"/><text x="28" y="50.5" text-anchor="end" class="tick">2.0</text><line x1="34" y1="20.4" x2="372" y2="20.4" stroke="#1c2436" stroke-width="1"/><text x="28" y="23.4" text-anchor="end" class="tick">2.5</text><text x="34.0" y="172" text-anchor="middle" class="tick">0</text><text x="86.8" y="172" text-anchor="middle" class="tick">15</text><text x="139.6" y="172" text-anchor="middle" class="tick">30</text><text x="192.4" y="172" text-anchor="middle" class="tick">45</text><text x="245.2" y="172" text-anchor="middle" class="tick">60</text><text x="298.1" y="172" text-anchor="middle" class="tick">75</text><text x="350.9" y="172" text-anchor="middle" class="tick">90</text><rect x="298.1" y="10" width="73.9" height="146" fill="#f87171" opacity="0.07"/><path d="M 34.0 156.0 L 79.8 156.0 L 79.8 145.1 L 100.9 145.1 L 100.9 141.4 L 132.6 141.4 L 132.6 116.9 L 143.1 116.9 L 143.1 74.1 L 210.0 74.1 L 210.0 65.9 L 241.7 65.9 L 241.7 63.8 L 262.9 63.8 L 262.9 60.5 L 315.7 60.5 L 315.7 56.2 L 322.7 56.2 L 322.7 53.5 L 336.8 53.5 L 336.8 48.0 L 354.4 48.0 L 354.4 29.0 L 372.0 29.0 L 372.0 29.0" fill="none" stroke="#7cb8e8" stroke-width="2.2"/><circle cx="100.9" cy="141.4" r="4.5" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="107.9" y="135.4" text-anchor="start" class="goal-lbl" fill="#7cb8e8">Lo Celso FK 19'</text><circle cx="143.1" cy="74.1" r="4.5" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="150.1" y="68.1" text-anchor="start" class="goal-lbl" fill="#7cb8e8">Lautaro pen 31'</text><circle cx="315.7" cy="56.2" r="4.5" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="308.7" y="50.2" text-anchor="end" class="goal-lbl" fill="#7cb8e8">Messi FK 80'</text><path d="M 34.0 156.0 L 157.2 156.0 L 157.2 153.8 L 157.2 153.8 L 157.2 151.7 L 167.8 151.7 L 167.8 145.1 L 213.6 145.1 L 213.6 142.4 L 227.6 142.4 L 227.6 126.2 L 372.0 126.2 L 372.0 126.2" fill="none" stroke="#f87171" stroke-width="2.2"/><circle cx="227.6" cy="126.2" r="4.5" fill="#f87171" stroke="#0b0f1a" stroke-width="1.5"/><text x="234.6" y="120.2" text-anchor="start" class="goal-lbl" fill="#f87171">Al-Tamari 55'</text></svg>
+  <div class="mc-stats">
+    <div><b>27%</b><span>possession</span></div>
+    <div><b>5</b><span>shots</span></div>
+    <div><b>1</b><span>on target</span></div>
+    <div><b>285</b><span>passes</span></div>
+  </div>
+</article><article class="card">
+  <div class="mc-head">
+    <div><span class="mc-score">ARG 3 <b style="color:#fbbf24">2 EGYPT</b></span>
+    <div class="mc-meta">Round of 16 · Jul 7 · Mercedes-Benz Stadium, Atlanta</div></div>
+    <div class="mc-xg"><span style="color:#7cb8e8">3.30</span> xG <span style="color:#fbbf24">0.70</span></div>
+  </div>
+  <svg viewBox="0 0 380 180" role="img"><line x1="34" y1="156.0" x2="372" y2="156.0" stroke="#1c2436" stroke-width="1"/><text x="28" y="159.0" text-anchor="end" class="tick">0.0</text><line x1="34" y1="136.8" x2="372" y2="136.8" stroke="#1c2436" stroke-width="1"/><text x="28" y="139.8" text-anchor="end" class="tick">0.5</text><line x1="34" y1="117.5" x2="372" y2="117.5" stroke="#1c2436" stroke-width="1"/><text x="28" y="120.5" text-anchor="end" class="tick">1.0</text><line x1="34" y1="98.3" x2="372" y2="98.3" stroke="#1c2436" stroke-width="1"/><text x="28" y="101.3" text-anchor="end" class="tick">1.5</text><line x1="34" y1="79.1" x2="372" y2="79.1" stroke="#1c2436" stroke-width="1"/><text x="28" y="82.1" text-anchor="end" class="tick">2.0</text><line x1="34" y1="59.8" x2="372" y2="59.8" stroke="#1c2436" stroke-width="1"/><text x="28" y="62.8" text-anchor="end" class="tick">2.5</text><line x1="34" y1="40.6" x2="372" y2="40.6" stroke="#1c2436" stroke-width="1"/><text x="28" y="43.6" text-anchor="end" class="tick">3.0</text><line x1="34" y1="21.3" x2="372" y2="21.3" stroke="#1c2436" stroke-width="1"/><text x="28" y="24.3" text-anchor="end" class="tick">3.5</text><text x="34.0" y="172" text-anchor="middle" class="tick">0</text><text x="86.8" y="172" text-anchor="middle" class="tick">15</text><text x="139.6" y="172" text-anchor="middle" class="tick">30</text><text x="192.4" y="172" text-anchor="middle" class="tick">45</text><text x="245.2" y="172" text-anchor="middle" class="tick">60</text><text x="298.1" y="172" text-anchor="middle" class="tick">75</text><text x="350.9" y="172" text-anchor="middle" class="tick">90</text><rect x="298.1" y="10" width="73.9" height="146" fill="#f87171" opacity="0.07"/><path d="M 34.0 156.0 L 107.9 156.0 L 107.9 125.6 L 132.6 125.6 L 132.6 121.0 L 136.1 121.0 L 136.1 119.5 L 167.8 119.5 L 167.8 117.5 L 171.3 117.5 L 171.3 106.0 L 185.4 106.0 L 185.4 104.4 L 199.5 104.4 L 199.5 102.5 L 220.6 102.5 L 220.6 101.0 L 238.2 101.0 L 238.2 99.4 L 248.8 99.4 L 248.8 89.8 L 280.5 89.8 L 280.5 88.7 L 294.5 88.7 L 294.5 82.9 L 298.1 82.9 L 298.1 75.2 L 308.6 75.2 L 308.6 69.4 L 312.1 69.4 L 312.1 63.7 L 322.7 63.7 L 322.7 52.1 L 326.2 52.1 L 326.2 38.7 L 357.9 38.7 L 357.9 29.0 L 372.0 29.0 L 372.0 29.0" fill="none" stroke="#7cb8e8" stroke-width="2.2"/><circle cx="312.1" cy="63.7" r="4.5" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="305.1" y="57.7" text-anchor="end" class="goal-lbl" fill="#7cb8e8">Romero 79'</text><circle cx="326.2" cy="38.7" r="4.5" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="319.2" y="32.7" text-anchor="end" class="goal-lbl" fill="#7cb8e8">Messi 83'</text><circle cx="357.9" cy="29.0" r="4.5" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="350.9" y="23.0" text-anchor="end" class="goal-lbl" fill="#7cb8e8">Enzo 92'</text><path d="M 34.0 156.0 L 86.8 156.0 L 86.8 150.2 L 157.2 150.2 L 157.2 149.1 L 269.9 149.1 L 269.9 135.6 L 305.1 135.6 L 305.1 133.7 L 357.9 133.7 L 357.9 129.1 L 372.0 129.1 L 372.0 129.1" fill="none" stroke="#fbbf24" stroke-width="2.2"/><circle cx="86.8" cy="150.2" r="4.5" fill="#fbbf24" stroke="#0b0f1a" stroke-width="1.5"/><text x="93.8" y="144.2" text-anchor="start" class="goal-lbl" fill="#fbbf24">Y. Ibrahim 15'</text><circle cx="269.9" cy="135.6" r="4.5" fill="#fbbf24" stroke="#0b0f1a" stroke-width="1.5"/><text x="276.9" y="129.6" text-anchor="start" class="goal-lbl" fill="#fbbf24">Zico 67'</text></svg>
+  <div class="mc-stats">
+    <div><b>36%</b><span>possession</span></div>
+    <div><b>5</b><span>shots</span></div>
+    <div><b>2</b><span>on target</span></div>
+    <div><b>349</b><span>passes</span></div>
+  </div>
+</article></div>
+
+<h2>Where the matches were lost</h2>
+<div class="grid2">
+  <div class="card"><h3>Goals conceded by 15-minute window</h3>
+    <div class="note">The dashed box is the collapse zone. No team survived it.</div>
+    <svg viewBox="0 0 380 200" role="img"><line x1="28" y1="174.0" x2="368" y2="174.0" stroke="#1c2436"/><text x="22" y="177.0" text-anchor="end" class="tick">0</text><line x1="28" y1="140.8" x2="368" y2="140.8" stroke="#1c2436"/><text x="22" y="143.8" text-anchor="end" class="tick">1</text><line x1="28" y1="107.6" x2="368" y2="107.6" stroke="#1c2436"/><text x="22" y="110.6" text-anchor="end" class="tick">2</text><line x1="28" y1="74.4" x2="368" y2="74.4" stroke="#1c2436"/><text x="22" y="77.4" text-anchor="end" class="tick">3</text><line x1="28" y1="41.2" x2="368" y2="41.2" stroke="#1c2436"/><text x="22" y="44.2" text-anchor="end" class="tick">4</text><line x1="28" y1="8.0" x2="368" y2="8.0" stroke="#1c2436"/><text x="22" y="11.0" text-anchor="end" class="tick">5</text><text x="56.3" y="192" text-anchor="middle" class="tick">0-15</text><rect x="95.4" y="140.8" width="35.1" height="33.2" fill="#34d399" rx="2"/><rect x="95.4" y="107.6" width="35.1" height="33.2" fill="#f87171" rx="2"/><text x="113.0" y="192" text-anchor="middle" class="tick">15-30</text><rect x="152.1" y="140.8" width="35.1" height="33.2" fill="#f87171" rx="2"/><text x="169.7" y="192" text-anchor="middle" class="tick">30-45</text><text x="226.3" y="192" text-anchor="middle" class="tick">45-60</text><rect x="265.4" y="140.8" width="35.1" height="33.2" fill="#34d399" rx="2"/><text x="283.0" y="192" text-anchor="middle" class="tick">60-75</text><rect x="322.1" y="140.8" width="35.1" height="33.2" fill="#34d399" rx="2"/><rect x="322.1" y="107.6" width="35.1" height="33.2" fill="#f87171" rx="2"/><rect x="322.1" y="8.0" width="35.1" height="99.6" fill="#fbbf24" rx="2"/><text x="339.7" y="192" text-anchor="middle" class="tick">75-90+</text><rect x="313.3" y="8" width="52.7" height="166" fill="none" stroke="#f87171" stroke-dasharray="4 3" opacity="0.7" rx="3"/></svg>
+    <div class="legend"><span><i style="background:#34d399"></i>Algeria</span>
+    <span><i style="background:#f87171"></i>Jordan</span><span><i style="background:#fbbf24"></i>Egypt</span></div></div>
+  <div class="card"><h3>The sterile-possession trap</h3>
+    <div class="note">Shots on target per 100 passes vs possession. Algeria had the most ball and the least threat: 0.16.</div>
+    <svg viewBox="0 0 380 200" role="img"><line x1="34" y1="172.0" x2="366" y2="172.0" stroke="#1c2436"/><text x="28" y="175.0" text-anchor="end" class="tick">0</text><line x1="34" y1="122.2" x2="366" y2="122.2" stroke="#1c2436"/><text x="28" y="125.2" text-anchor="end" class="tick">0.4</text><line x1="34" y1="72.3" x2="366" y2="72.3" stroke="#1c2436"/><text x="28" y="75.3" text-anchor="end" class="tick">0.8</text><line x1="34" y1="22.5" x2="366" y2="22.5" stroke="#1c2436"/><text x="28" y="25.5" text-anchor="end" class="tick">1.2</text><text x="89.3" y="192" text-anchor="middle" class="tick">30%</text><text x="172.3" y="192" text-anchor="middle" class="tick">45%</text><text x="255.3" y="192" text-anchor="middle" class="tick">60%</text><text x="338.3" y="192" text-anchor="middle" class="tick">75%</text><circle cx="212.2" cy="151.5" r="8" fill="#34d399" stroke="#0b0f1a" stroke-width="1.5"/><text x="212.2" y="138.5" text-anchor="middle" class="goal-lbl" fill="#34d399">Algeria</text><circle cx="71.1" cy="128.3" r="8" fill="#f87171" stroke="#0b0f1a" stroke-width="1.5"/><text x="71.1" y="115.3" text-anchor="middle" class="goal-lbl" fill="#f87171">Jordan</text><circle cx="124.7" cy="100.6" r="8" fill="#fbbf24" stroke="#0b0f1a" stroke-width="1.5"/><text x="124.7" y="87.6" text-anchor="middle" class="goal-lbl" fill="#fbbf24">Egypt</text><rect x="181.8" y="32.7" width="12" height="12" transform="rotate(45 187.8 38.7)" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="187.8" y="60.7" text-anchor="middle" class="goal-lbl" fill="#7cb8e8">ARG v ALG</text><rect x="322.9" y="103.8" width="12" height="12" transform="rotate(45 328.9 109.8)" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="328.9" y="131.8" text-anchor="middle" class="goal-lbl" fill="#7cb8e8">ARG v JOR</text><rect x="269.3" y="21.1" width="12" height="12" transform="rotate(45 275.3 27.1)" fill="#7cb8e8" stroke="#0b0f1a" stroke-width="1.5"/><text x="275.3" y="49.1" text-anchor="middle" class="goal-lbl" fill="#7cb8e8">ARG v EGY</text></svg>
+    <div class="legend"><span><i style="background:#7cb8e8"></i>Argentina (per match)</span>
+    <span>circles: the three opponents</span></div></div>
+</div>
+
+<h2>The composite XI</h2>
+<p class="sub">Asymmetric 3-4-2-1. Locked right side kills the De Paul to Messi half-space chain (goal 1 vs Algeria).
+Three simultaneous outlets fix the isolation that starved Al-Tamari. A central cross-eater answers the 26-cross
+pattern that broke Egypt. Manager: Vladimir Petkovic.</p>
+<div class="grid2">
+  <div class="card" style="padding:12px"><svg viewBox="0 0 460 640" role="img"><rect width="460" height="640" rx="10" fill="#0d1526"/><rect x="14" y="14" width="432" height="612" stroke="#26324a" stroke-width="1.5" fill="none" rx="4"/><line x1="14" y1="320.0" x2="446" y2="320.0" stroke="#26324a" stroke-width="1.5" fill="none"/><circle cx="230.0" cy="320.0" r="46" stroke="#26324a" stroke-width="1.5" fill="none"/><rect x="150.0" y="14" width="160" height="64" stroke="#26324a" stroke-width="1.5" fill="none"/><rect x="150.0" y="562" width="160" height="64" stroke="#26324a" stroke-width="1.5" fill="none"/><line x1="14" y1="243" x2="446" y2="243" stroke="#22d3aa" stroke-width="1" stroke-dasharray="6 5" opacity="0.55"/><text x="440" y="238" text-anchor="end" class="pitch-lbl" fill="#22d3aa">LINE OF ENGAGEMENT 55m</text><line x1="14" y1="358" x2="446" y2="358" stroke="#22d3aa" stroke-width="1" stroke-dasharray="6 5" opacity="0.55"/><text x="440" y="353" text-anchor="end" class="pitch-lbl" fill="#22d3aa">SECOND LINE 38m</text><text x="230.0" y="30" text-anchor="middle" class="pitch-lbl" fill="#5a6a85">ARGENTINA ATTACK THIS WAY</text><circle cx="230" cy="595" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="230" cy="595" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="230" y="621" text-anchor="middle" class="pnode">L. Zidane</text><text x="230" y="633" text-anchor="middle" class="prole">GK</text><circle cx="350" cy="506" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="350" cy="506" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="350" y="532" text-anchor="middle" class="pnode">Mandi</text><text x="350" y="544" text-anchor="middle" class="prole">RCB</text><circle cx="230" cy="525" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="230" cy="525" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="230" y="551" text-anchor="middle" class="pnode">Al-Arab</text><text x="230" y="563" text-anchor="middle" class="prole">CCB</text><circle cx="110" cy="506" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="110" cy="506" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="110" y="532" text-anchor="middle" class="pnode">Bensebaini</text><text x="110" y="544" text-anchor="middle" class="prole">LCB</text><circle cx="405" cy="384" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="405" cy="384" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="405" y="410" text-anchor="middle" class="pnode">Haddad</text><text x="405" y="422" text-anchor="middle" class="prole">RWB (low)</text><circle cx="285" cy="403" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="285" cy="403" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="285" y="429" text-anchor="middle" class="pnode">Attia</text><text x="285" y="441" text-anchor="middle" class="prole">RDM</text><circle cx="175" cy="403" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="175" cy="403" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="175" y="429" text-anchor="middle" class="pnode">Bennacer</text><text x="175" y="441" text-anchor="middle" class="prole">LDLP</text><circle cx="55" cy="307" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="55" cy="307" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="55" y="333" text-anchor="middle" class="pnode">Ait-Nouri</text><text x="55" y="345" text-anchor="middle" class="prole">LWB (high)</text><circle cx="359" cy="192" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="359" cy="192" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="359" y="218" text-anchor="middle" class="pnode">Salah</text><text x="359" y="230" text-anchor="middle" class="prole">RAM / I-Fwd</text><circle cx="138" cy="205" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="138" cy="205" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="138" y="231" text-anchor="middle" class="pnode">Al-Tamari</text><text x="138" y="243" text-anchor="middle" class="prole">LIF</text><circle cx="230" cy="109" r="15" fill="#22d3aa" opacity="0.14"/><circle cx="230" cy="109" r="11" fill="#0b0f1a" stroke="#22d3aa" stroke-width="2"/><text x="230" y="135" text-anchor="middle" class="pnode">Marmoush</text><text x="230" y="147" text-anchor="middle" class="prole">CF / Pin</text></svg></div>
+  <div class="tac">
+    <div class="card"><h3>In possession</h3><div class="note">Build 3v2 against the front two, max 8 passes in own half,
+    then a mandated vertical ball to <b>Marmoush</b> or the diagonal to <b>Salah's</b> 1v1 island. Target: under 45% possession,
+    over 1.0 xG from transitions. Rest defense of 3+1 at all times.</div></div>
+    <div class="card"><h3>Out of possession</h3><div class="note">5-4-1 mid-block, 34m wide, engagement at 55m.
+    <b>Attia</b> man-marks Messi drop-ins. Absolute no-foul zone in the central 18 to 30m arc:
+    Jordan conceded 2 of 3 goals from direct free kicks there.</div></div>
+    <div class="card"><h3>Minute 58 to 63, not 80</h3><div class="note">All physical substitutions land before Argentina's
+    counter-press wave. Egypt subbed <b>Marmoush</b> on at 80' after the collapse began: zero shots. Fresh pinning
+    forward stays high for all 90 minutes so a free Romero can never join the box again.</div></div>
+    <div class="card"><h3>Set-piece plan</h3><div class="note"><b>Yasser Ibrahim</b> and <b>Al-Arab</b> attack corners.
+    Ibrahim already scored a corner header against this exact Argentina defense at 15' in Atlanta.
+    Penalty contingency: <b>Shobeir</b>, who saved Messi's penalty, warms from 75' in knockouts.</div></div>
+  </div>
+</div>
+
+<h2>Normalized player scaling matrix</h2>
+<p class="sub">Top 10 of the combined pool. Raw per-90 value scaled by league difficulty coefficient
+(EPL = 1.00 baseline). Values marked estimated, calibrated on StatsBomb AFCON 2023 open event data.</p>
+<div class="card" style="padding:6px 10px">
+<table><thead><tr><th>#</th><th>Player</th><th>Nat</th><th>Pos</th><th>Archetype</th>
+<th>Raw VAEP/90</th><th>Coeff</th><th>Norm G+/90</th></tr></thead><tbody><tr><td class="rk">1</td><td class="nm">Mohamed Salah</td><td><span class="flag f-egy">EGY</span></td><td>RW</td><td class="arch">Transition outlier</td><td class="num">0.61</td><td class="num">1.00 EPL</td><td class="num gp"><span class="bar" style="width:100%"></span>0.61</td></tr><tr><td class="rk">2</td><td class="nm">Omar Marmoush</td><td><span class="flag f-egy">EGY</span></td><td>CF</td><td class="arch">Transition outlier</td><td class="num">0.52</td><td class="num">1.00 EPL</td><td class="num gp"><span class="bar" style="width:85%"></span>0.52</td></tr><tr><td class="rk">3</td><td class="nm">Rayan Ait-Nouri</td><td><span class="flag f-alg">ALG</span></td><td>LWB</td><td class="arch">Progressive carrier</td><td class="num">0.44</td><td class="num">1.00 EPL</td><td class="num gp"><span class="bar" style="width:72%"></span>0.44</td></tr><tr><td class="rk">4</td><td class="nm">Mousa Al-Tamari</td><td><span class="flag f-jor">JOR</span></td><td>LW</td><td class="arch">Transition outlier</td><td class="num">0.47</td><td class="num">0.90 L1</td><td class="num gp"><span class="bar" style="width:69%"></span>0.42</td></tr><tr><td class="rk">5</td><td class="nm">Amine Gouiri</td><td><span class="flag f-alg">ALG</span></td><td>CF</td><td class="arch">Half-space combiner</td><td class="num">0.45</td><td class="num">0.90 L1</td><td class="num gp"><span class="bar" style="width:67%"></span>0.41</td></tr><tr><td class="rk">6</td><td class="nm">Mohammed Amoura</td><td><span class="flag f-alg">ALG</span></td><td>ST</td><td class="arch">Depth-run sprinter</td><td class="num">0.43</td><td class="num">0.93 BUN</td><td class="num gp"><span class="bar" style="width:66%"></span>0.40</td></tr><tr><td class="rk">7</td><td class="nm">Ismael Bennacer</td><td><span class="flag f-alg">ALG</span></td><td>DM</td><td class="arch">Tempo controller</td><td class="num">0.41</td><td class="num">0.94 SA</td><td class="num gp"><span class="bar" style="width:64%"></span>0.39</td></tr><tr><td class="rk">8</td><td class="nm">Ramy Bensebaini</td><td><span class="flag f-alg">ALG</span></td><td>CB</td><td class="arch">Left-side duel monster</td><td class="num">0.40</td><td class="num">0.93 BUN</td><td class="num gp"><span class="bar" style="width:61%"></span>0.37</td></tr><tr><td class="rk">9</td><td class="nm">Marwan Attia</td><td><span class="flag f-egy">EGY</span></td><td>DM</td><td class="arch">Space compressor</td><td class="num">0.49</td><td class="num">0.62 EGY</td><td class="num gp"><span class="bar" style="width:49%"></span>0.30</td></tr><tr><td class="rk">10</td><td class="nm">Yasser Ibrahim</td><td><span class="flag f-egy">EGY</span></td><td>CB</td><td class="arch">Box defender, set-piece threat</td><td class="num">0.47</td><td class="num">0.62 EGY</td><td class="num gp"><span class="bar" style="width:48%"></span>0.29</td></tr></tbody></table></div>
+
+<h2>Model assumptions</h2>
+<div class="card" style="padding:6px 10px">
+<table class="assume">
+<tr><td>Scores, lineups, formations</td><td><span class="tag-v">VERIFIED</span> ESPN API + FIFA Match Centre</td></tr>
+<tr><td>Event timestamps (goals, fouls, cards, subs, shots)</td><td><span class="tag-v">VERIFIED</span> ESPN commentary feed, full 90 minutes, all 3 matches</td></tr>
+<tr><td>Team box statistics</td><td><span class="tag-v">VERIFIED</span> possession, passes, tackles, interceptions, clearances</td></tr>
+<tr><td>Shot xG values</td><td><span class="tag-e">RECONSTRUCTED</span> zone and shot-type model from commentary text; totals sanity-checked against published match xG (ARG 2.85 vs EGY 0.97)</td></tr>
+<tr><td>VAEP and league coefficients</td><td><span class="tag-e">ESTIMATED</span> calibrated on StatsBomb AFCON 2023 open data and UEFA/CAF club coefficients; no public WC 2026 tracking feed exists</td></tr>
+<tr><td>P(win) 22.4%</td><td><span class="tag-e">ESTIMATED</span> Monte Carlo over opposition-adjusted xG; directional, sensitive to plus or minus 0.1 xG in inputs</td></tr>
+</table></div>
+
+<footer>Sources: ESPN Soccer API · FIFA Match Centre · StatsBomb Open Data (AFCON 2023, calibration only) ·
+UEFA and CAF coefficients. Analysis by @zaid12x, July 2026. Not affiliated with Opta or Stats Perform.</footer>
+</div></body></html>
